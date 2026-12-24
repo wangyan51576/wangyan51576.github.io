@@ -35,17 +35,17 @@
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; margin-top:10px; padding:11px 18px; border-radius:12px; font-size:16px; font-weight:bold; text-decoration:none; cursor:pointer; border:none; }
   .btn-dl { background:#4caf7d; color:#fff; }
 
+  .wx-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .wx { background:#fff8ef; border-radius:14px; padding:12px; text-align:center; }
+  .wx .city { font-weight:bold; font-size:17px; color:#e2622b; }
+  .wx .icon { font-size:34px; line-height:1.2; }
+  .wx .temp { font-size:22px; font-weight:bold; }
+  .wx .range { font-size:13px; color:#9a8471; }
+  .wx .cond { font-size:13px; color:#9a8471; }
+
   .linkcard { display:block; background:#fff8ef; border-radius:14px; padding:14px; margin-bottom:10px; text-decoration:none; color:#4a3728; }
   .linkcard .t { font-weight:bold; color:#e2622b; font-size:17px; }
   .linkcard .u { font-size:13px; color:#a08870; word-break:break-all; }
-
-  /* 天气 */
-  .wxgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .wxcard { background:linear-gradient(150deg,#e8f4ff,#d6ebff); border-radius:14px; padding:12px 14px; }
-  .wxcard .city { font-weight:bold; font-size:16px; color:#2a6fb5; }
-  .wxcard .temp { font-size:24px; font-weight:bold; color:#1c4f80; margin:2px 0; }
-  .wxcard .cond { font-size:13px; color:#5a86ab; }
-  .wxnote { font-size:13px; color:#b39b83; text-align:center; margin-top:10px; }
 
   .news { border-left:5px solid #ffcd71; padding:8px 12px; margin-bottom:12px; background:#fff8ef; border-radius:0 12px 12px 0; }
   .photos { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
@@ -75,17 +75,17 @@
 
   <!-- 天气 -->
   <section>
-    <h2>☀️ 家人城市天气</h2>
-    <div class="wxgrid" id="wxgrid">
-      <div class="wxcard"><div class="city">成安县</div><div class="temp" id="t0">…</div><div class="cond" id="c0">加载中</div></div>
-      <div class="wxcard"><div class="city">湘潭市</div><div class="temp" id="t1">…</div><div class="cond" id="c1">加载中</div></div>
-      <div class="wxcard"><div class="city">灵寿县</div><div class="temp" id="t2">…</div><div class="cond" id="c2">加载中</div></div>
-      <div class="wxcard"><div class="city">长沙市</div><div class="temp" id="t3">…</div><div class="cond" id="c3">加载中</div></div>
-      <div class="wxcard"><div class="city">成都市</div><div class="temp" id="t4">…</div><div class="cond" id="c4">加载中</div></div>
-      <div class="wxcard"><div class="city">重庆市</div><div class="temp" id="t5">…</div><div class="cond" id="c5">加载中</div></div>
-      <div class="wxcard"><div class="city">昆明市</div><div class="temp" id="t6">…</div><div class="cond" id="c6">加载中</div></div>
+    <h2>🌤 家人城市的天气</h2>
+    <div class="wx-grid" id="wxGrid">
+      <div class="wx" data-city="成安县" data-lat="36.44" data-lon="114.68"><div class="city">成安县</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
+      <div class="wx" data-city="湘潭市" data-lat="27.83" data-lon="112.94"><div class="city">湘潭市</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
+      <div class="wx" data-city="灵寿县" data-lat="38.31" data-lon="114.38"><div class="city">灵寿县</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
+      <div class="wx" data-city="长沙市" data-lat="28.23" data-lon="112.94"><div class="city">长沙市</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
+      <div class="wx" data-city="成都市" data-lat="30.57" data-lon="104.07"><div class="city">成都市</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
+      <div class="wx" data-city="重庆市" data-lat="29.56" data-lon="106.55"><div class="city">重庆市</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
+      <div class="wx" data-city="昆明市" data-lat="25.04" data-lon="102.72"><div class="city">昆明市</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
     </div>
-    <div class="wxnote">每次打开自动更新最新天气，看看哪里的家人冷不冷～</div>
+    <div class="note">每次打开自动显示最新天气，提醒家人添衣 ☂️</div>
   </section>
 
   <!-- 音频 -->
@@ -117,29 +117,34 @@
       <div class="t">🖼 往昔回忆 · 家庭相册</div>
       <div class="u">wtuce.com/u/shenghaostudio（点开看全部老照片）</div>
     </a>
+    <a class="linkcard" href="https://www.weather.com.cn" target="_blank">
+      <div class="t">🌦 中国天气网</div>
+      <div class="u">15天详细预报、空气质量等</div>
+    </a>
   </section>
 
   <!-- 家讯相册 -->
   <section>
-    <h2>📷 家庭合影精选</h2>
+    <h2>📷 家讯 & 合影精选</h2>
     <div class="news">
       <div class="date">家讯</div>
       欢迎来到我们的小家！以后家里的录音、视频、照片都会放在这里，常回来看看～
     </div>
     <div class="photos">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/61abae3dcf7041edbd09cc296866.jpg?1797962361" alt="家庭合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/35893d2a1aafd0895c382e340555.jpg?1797962361" alt="家庭合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/e27eb9106196fd8e1138bd574450.jpg?1797962361" alt="家庭合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/6de999a998837c7a47a4d975650.jpg?1797962361" alt="家庭合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/32239d66ecc600fde6fbdb181107.jpg?1797962361" alt="家庭合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/72087fb69b5958c07fae9e169617.jpg?1797962361" alt="家庭合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/7ff7c8ba799383c748a42538604.jpg?1797962361" alt="家庭合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/69e7e9bcb87b0d525ba605177148.jpg?1797962361" alt="家庭合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/4bc512a0d41d58d572459c411224.jpg?1797962361" alt="家庭合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/b0fb159219bf837354e739426651.jpg?1797962361" alt="家庭合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/28d376a8187d6e175e5231182908.jpg?1797962361" alt="家庭合影">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/61abae3dcf7041edbd09cc296866.jpg?1797962361" alt="获奖合影">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/35893d2a1aafd0895c382e340555.jpg?1797962361" alt="颁奖合影">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/e27eb9106196fd8e1138bd574450.jpg?1797962361" alt="景区合影">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/6de999a998837c7a47a4d975650.jpg?1797962361" alt="同学合影">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/32239d66ecc600fde6fbdb181107.jpg?1797962361" alt="课堂合影">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/72087fb69b5958c07fae9e169617.jpg?1797962361" alt="奖状合影">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/7ff7c8ba799383c748a42538604.jpg?1797962361" alt="操场集合">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/69e7e9bcb87b0d525ba605177148.jpg?1797962361" alt="远足拉练">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/4bc512a0d41d58d572459c411224.jpg?1797962361" alt="物理二等奖">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/b0fb159219bf837354e739426651.jpg?1797962361" alt="领奖合影">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/a3a6c9410562a55c92372c329704.jpg?1797962361" alt="夜读合影">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/28d376a8187d6e175e5231182908.jpg?1797962361" alt="心形花门合影">
     </div>
-    <div class="note">相册里共11张合影已全部收录 · 更多照片看上面「往昔回忆」🔗</div>
+    <div class="note">往昔回忆里的全部 12 张合影都在这里了，单人照和成绩单在「往昔回忆」相册里</div>
   </section>
 
   <footer>我们的小家 · 一家人的温暖角落 ❤️</footer>
@@ -165,32 +170,25 @@
     document.getElementById("gate").classList.add("hidden");
   }
 
-  // 天气（7个城市，实时获取）
-  var CITIES = [
-    ["成安县",36.44,114.68],["湘潭市",27.83,112.94],["灵寿县",38.31,114.38],
-    ["长沙市",28.23,112.94],["成都市",30.57,104.07],["重庆市",29.56,106.55],
-    ["昆明市",24.88,102.83]
-  ];
-  var WMO = {0:"晴",1:"基本晴",2:"多云",3:"阴",45:"雾",48:"雾凇",51:"毛毛雨",53:"毛毛雨",55:"毛毛雨",
-    61:"小雨",63:"中雨",65:"大雨",66:"冻雨",67:"冻雨",71:"小雪",73:"中雪",75:"大雪",77:"雪粒",
-    80:"阵雨",81:"阵雨",82:"强阵雨",85:"阵雪",86:"阵雪",95:"雷雨",96:"雷雨伴冰雹",99:"雷雨伴冰雹"};
-  CITIES.forEach(function(c, i){
-    fetch("https://api.open-meteo.com/v1/forecast?latitude="+c[1]+"&longitude="+c[2]+
-      "&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min"+
-      "&timezone=Asia%2FShanghai&forecast_days=1")
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        var cur = d.current.temperature_2m;
-        var wc = d.current.weather_code;
-        var hi = d.daily.temperature_2m_max[0], lo = d.daily.temperature_2m_min[0];
-        var dayCode = d.daily.weather_code[0];
-        document.getElementById("t"+i).textContent = Math.round(cur)+"°C";
-        document.getElementById("c"+i).textContent = (WMO[wc]||WMO[dayCode]||"—")+" · 今日 "+Math.round(lo)+"~"+Math.round(hi)+"°C";
-      })
-      .catch(function(){
-        document.getElementById("t"+i).textContent = "--";
-        document.getElementById("c"+i).textContent = "天气加载失败";
-      });
+  // 天气：Open-Meteo 免费接口，无需密钥
+  var WMO = {0:["☀️","晴"],1:["🌤","晴间多云"],2:["⛅","多云"],3:["☁️","阴"],45:["🌫","雾"],48:["🌫","雾凇"],51:["🌦","小毛毛雨"],53:["🌦","毛毛雨"],55:["🌧","大毛毛雨"],61:["🌦","小雨"],63:["🌧","中雨"],65:["🌧","大雨"],66:["🌧","冻雨"],67:["🌧","强冻雨"],71:["🌨","小雪"],73:["🌨","中雪"],75:["🌨","大雪"],77:["🌨","米雪"],80:["🌦","阵雨"],81:["🌧","阵雨"],82:["⛈","强阵雨"],85:["🌨","阵雪"],86:["🌨","阵雪"],95:["⛈","雷阵雨"],96:["⛈","雷雨伴冰雹"],99:["⛈","强雷雨冰雹"]};
+  var cards = document.querySelectorAll(".wx");
+  cards.forEach(function(card){
+    var lat = card.dataset.lat, lon = card.dataset.lon;
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
+    fetch(url).then(function(r){ return r.json(); }).then(function(d){
+      var t = Math.round(d.current.temperature_2m);
+      var code = d.current.weather_code;
+      var hi = Math.round(d.daily.temperature_2m_max[0]);
+      var lo = Math.round(d.daily.temperature_2m_min[0]);
+      var info = WMO[code] || ["🌡","—"];
+      card.querySelector(".icon").textContent = info[0];
+      card.querySelector(".temp").innerHTML = t + '°C';
+      card.querySelector(".range").textContent = lo + "° ~ " + hi + "° · " + info[1];
+    }).catch(function(){
+      card.querySelector(".icon").textContent = "🌡";
+      card.querySelector(".range").textContent = "天气加载失败";
+    });
   });
 </script>
 </body>
