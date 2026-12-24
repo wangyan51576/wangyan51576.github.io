@@ -68,6 +68,8 @@
   .wx .icon{font-size:30px;line-height:1.3}
   .wx .temp{font-size:22px;font-weight:600}
   .wx .range,.wx .cond{font-size:12px;color:var(--muted)}
+  a.wx{display:block;text-decoration:none;color:var(--text)}
+  a.wx .cond{color:var(--gold)}
 
   /* 应用下载 */
   .app-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -139,12 +141,12 @@
   <section>
     <h2>家人城市天气</h2>
     <div class="wx-grid" id="wxGrid">
-      <div class="wx" data-city="成安县" data-lat="36.44" data-lon="114.68"><div class="city">成安县</div><div class="icon">…</div><div class="range">加载中</div></div>
-      <div class="wx" data-city="灵寿县" data-lat="38.31" data-lon="114.38"><div class="city">灵寿县</div><div class="icon">…</div><div class="range">加载中</div></div>
-      <div class="wx" data-city="湘潭市" data-lat="27.83" data-lon="112.94"><div class="city">湘潭市</div><div class="icon">…</div><div class="range">加载中</div></div>
-      <div class="wx" data-city="大连市" data-lat="38.91" data-lon="121.61"><div class="city">大连市</div><div class="icon">…</div><div class="range">加载中</div></div>
+      <a class="wx" href="https://forecast.weather.com.cn/town/weather1dn/101091004008.shtml" target="_blank" rel="noopener"><div class="city">成安县</div><div class="icon">🌤</div><div class="range">点击查看今日预报</div><div class="cond">中国天气网 ›</div></a>
+      <a class="wx" href="http://forecast.weather.com.cn/town/weather1dn/101090106007.shtml" target="_blank" rel="noopener"><div class="city">灵寿县</div><div class="icon">🌤</div><div class="range">点击查看今日预报</div><div class="cond">中国天气网 ›</div></a>
+      <a class="wx" href="https://www.weather.com.cn/weather1d/101250201.shtml" target="_blank" rel="noopener"><div class="city">湘潭市</div><div class="icon">🌤</div><div class="range">点击查看今日预报</div><div class="cond">中国天气网 ›</div></a>
+      <a class="wx" href="https://www.weather.com.cn/weather1d/101070201.shtml" target="_blank" rel="noopener"><div class="city">大连市</div><div class="icon">🌤</div><div class="range">点击查看今日预报</div><div class="cond">中国天气网 ›</div></a>
     </div>
-    <div class="note">每次打开自动刷新，提醒家人添衣</div>
+    <div class="note">数据来自中国天气网官方预报，点击卡片查看当天详情</div>
   </section>
 
   <!-- 音频 -->
@@ -393,28 +395,6 @@
     if (confirm("清空你在本机添加的链接？（固定链接不受影响）")) { saveUserLinks([]); renderLinks(); }
   });
   renderLinks();
-
-  /* ---------- 天气（Open-Meteo，无需密钥） ---------- */
-  var WMO = {0:["☀️","晴"],1:["🌤","晴间多云"],2:["⛅","多云"],3:["☁️","阴"],45:["🌫","雾"],48:["🌫","雾凇"],51:["🌦","小毛毛雨"],53:["🌦","毛毛雨"],55:["🌧","大毛毛雨"],61:["🌦","小雨"],63:["🌧","中雨"],65:["🌧","大雨"],66:["🌧","冻雨"],67:["🌧","强冻雨"],71:["🌨","小雪"],73:["🌨","中雪"],75:["🌨","大雪"],77:["🌨","米雪"],80:["🌦","阵雨"],81:["🌧","阵雨"],82:["⛈","强阵雨"],85:["🌨","阵雪"],86:["🌨","阵雪"],95:["⛈","雷阵雨"],96:["⛈","雷雨伴冰雹"],99:["⛈","强雷雨冰雹"]};
-  function withTimeout(p, ms){
-    return Promise.race([p, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error("timeout")); }, ms); })]);
-  }
-  document.querySelectorAll(".wx").forEach(function(card){
-    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + card.dataset.lat + "&longitude=" + card.dataset.lon +
-      "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
-    withTimeout(fetch(url).then(function(r){ return r.json(); }), 10000).then(function(d){
-      var t = Math.round(d.current.temperature_2m);
-      var hi = Math.round(d.daily.temperature_2m_max[0]);
-      var lo = Math.round(d.daily.temperature_2m_min[0]);
-      var info = WMO[d.current.weather_code] || ["🌡","—"];
-      card.querySelector(".icon").textContent = info[0];
-      card.querySelector(".temp").textContent = t + "°C";
-      card.querySelector(".range").textContent = lo + "° ~ " + hi + "° · " + info[1];
-    }).catch(function(){
-      card.querySelector(".icon").textContent = "🌡";
-      card.querySelector(".range").textContent = "天气暂时无法加载";
-    });
-  });
 
   /* ---------- 图片加载失败时隐藏，避免空白格子 ---------- */
   document.querySelectorAll("#photos img").forEach(function(img){
