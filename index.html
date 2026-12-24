@@ -2,194 +2,425 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="color-scheme" content="dark">
 <title>我们的小家</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#fdf6ee; color:#4a3728; font-size:18px; line-height:1.6; }
-  .wrap { max-width:640px; margin:0 auto; padding:20px 16px 60px; }
+  :root{
+    --bg:#0a0a0b; --panel:#121214; --panel2:#17171a; --line:#26262b;
+    --text:#ece9e4; --muted:#8c8a86; --gold:#d4af6a; --gold2:#f0d28f; --danger:#c46a6a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+    background:radial-gradient(1200px 600px at 50% -200px,#1c1a16 0%,var(--bg) 60%) fixed,var(--bg);
+    color:var(--text); font-size:16px; line-height:1.65; min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif}
+  .wrap{max-width:680px;margin:0 auto;padding:28px 18px calc(60px + env(safe-area-inset-bottom))}
 
-  #gate { position:fixed; inset:0; background:linear-gradient(160deg,#ff9a56,#ffcd71); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:99; padding:30px; }
-  #gate.hidden { display:none; }
-  #gate .house { font-size:72px; }
-  #gate h1 { color:#fff; font-size:30px; margin:14px 0 6px; text-shadow:0 2px 6px rgba(0,0,0,.15); }
-  #gate p { color:#fff8ec; font-size:16px; margin-bottom:26px; }
-  #pwd { width:100%; max-width:300px; padding:16px; font-size:22px; text-align:center; letter-spacing:6px; border:none; border-radius:14px; outline:none; }
-  #enterBtn { margin-top:16px; width:100%; max-width:300px; padding:16px; font-size:20px; font-weight:bold; color:#e2622b; background:#fff; border:none; border-radius:14px; cursor:pointer; }
-  #gate .err { color:#fff; background:rgba(0,0,0,.25); border-radius:10px; padding:6px 14px; margin-top:14px; font-size:15px; display:none; }
+  /* 访问密码 */
+  #gate{position:fixed;inset:0;z-index:99;background:radial-gradient(900px 500px at 50% 0,#2a2418 0%,#0a0a0b 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center}
+  #gate.hidden{display:none}
+  #gate .mark{width:64px;height:64px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:26px;font-family:"Noto Serif SC",serif}
+  #gate h1{font-family:"Noto Serif SC",serif;font-weight:600;font-size:26px;letter-spacing:6px;margin:22px 0 6px;color:var(--gold2)}
+  #gate p{color:var(--muted);font-size:14px;letter-spacing:1px;margin-bottom:28px}
+  #pwd{width:100%;max-width:280px;padding:15px;font-size:20px;text-align:center;letter-spacing:8px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;outline:none}
+  #pwd:focus{border-color:var(--gold)}
+  #enterBtn{margin-top:14px;width:100%;max-width:280px;padding:14px;font-size:16px;letter-spacing:4px;color:#0a0a0b;background:linear-gradient(135deg,var(--gold2),var(--gold));border:none;border-radius:12px;font-weight:600;cursor:pointer}
+  #gate .err{color:var(--danger);font-size:13px;margin-top:14px;display:none}
 
-  header { text-align:center; padding:14px 0 22px; }
-  header .logo { font-size:52px; }
-  header h1 { font-size:28px; color:#e2622b; }
-  header p { color:#a08870; font-size:15px; margin-top:4px; }
+  /* 页头 */
+  header{text-align:center;padding:26px 0 30px}
+  header .mark{display:inline-block;width:56px;height:56px;border:1px solid var(--gold);border-radius:50%;line-height:54px;color:var(--gold);font-family:"Noto Serif SC",serif;font-size:22px;margin-bottom:14px}
+  header h1{font-family:"Noto Serif SC",serif;font-weight:600;font-size:30px;letter-spacing:8px;color:var(--gold2)}
+  header p{color:var(--muted);font-size:13px;letter-spacing:3px;margin-top:10px}
+  .divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto 0}
 
-  section { background:#fff; border-radius:18px; padding:18px 16px; margin-bottom:18px; box-shadow:0 3px 12px rgba(180,130,80,.10); }
-  section h2 { font-size:21px; color:#e2622b; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  /* 区块 */
+  section{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  section h2{font-family:"Noto Serif SC",serif;font-weight:600;font-size:18px;color:var(--gold2);letter-spacing:2px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  section h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .note{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
 
-  .item { background:#fff8ef; border-radius:14px; padding:12px 14px; margin-bottom:12px; }
-  .item .title { font-weight:bold; font-size:17px; margin-bottom:6px; }
-  .item .desc { font-size:14px; color:#9a8471; margin-bottom:10px; }
-  audio, video { width:100%; border-radius:10px; outline:none; display:block; }
-  video { background:#000; }
+  .item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .item .title{font-weight:600;font-size:15px;margin-bottom:4px;color:var(--text)}
+  .item .desc{font-size:13px;color:var(--muted);margin-bottom:12px}
+  audio,video{width:100%;border-radius:10px;outline:none;display:block;background:#000}
 
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; margin-top:10px; padding:11px 18px; border-radius:12px; font-size:16px; font-weight:bold; text-decoration:none; cursor:pointer; border:none; }
-  .btn-dl { background:#4caf7d; color:#fff; }
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:12px 16px;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-family:inherit}
+  .btn:hover,.btn:active{background:rgba(212,175,106,.1)}
+  .btn.solid{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0a0a0b;border-color:transparent}
+  .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .btn.small{width:auto;padding:7px 12px;font-size:13px;margin-top:0}
+  .btn.danger{border-color:#4a2c2c;color:var(--danger)}
 
-  .wx-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .wx { background:#fff8ef; border-radius:14px; padding:12px; text-align:center; }
-  .wx .city { font-weight:bold; font-size:17px; color:#e2622b; }
-  .wx .icon { font-size:34px; line-height:1.2; }
-  .wx .temp { font-size:22px; font-weight:bold; }
-  .wx .range { font-size:13px; color:#9a8471; }
-  .wx .cond { font-size:13px; color:#9a8471; }
+  /* 天气 */
+  .wx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .wx{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+  .wx .city{font-weight:600;font-size:14px;color:var(--gold2)}
+  .wx .icon{font-size:30px;line-height:1.3}
+  .wx .temp{font-size:22px;font-weight:600}
+  .wx .range,.wx .cond{font-size:12px;color:var(--muted)}
 
-  .linkcard { display:block; background:#fff8ef; border-radius:14px; padding:14px; margin-bottom:10px; text-decoration:none; color:#4a3728; }
-  .linkcard .t { font-weight:bold; color:#e2622b; font-size:17px; }
-  .linkcard .u { font-size:13px; color:#a08870; word-break:break-all; }
+  /* 应用下载 */
+  .app-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .app{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center}
+  .app .os{font-size:30px}
+  .app .name{font-weight:600;margin:6px 0 2px}
+  .app .ver{font-size:12px;color:var(--muted)}
 
-  .news { border-left:5px solid #ffcd71; padding:8px 12px; margin-bottom:12px; background:#fff8ef; border-radius:0 12px 12px 0; }
-  .photos { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .photos img { width:100%; height:130px; object-fit:cover; border-radius:14px; background:#ffe3c2; }
-  .note { font-size:13px; color:#b39b83; text-align:center; margin-top:8px; }
+  /* 链接 */
+  .linkcard{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;text-decoration:none;color:var(--text)}
+  .linkcard .t{font-weight:600;color:var(--gold2);font-size:15px}
+  .linkcard .u{font-size:12px;color:var(--muted);word-break:break-all;margin-top:2px}
+  .linkcard .arr{color:var(--gold);font-size:18px;flex-shrink:0}
+  .linkcard .del{background:none;border:none;color:var(--danger);font-size:13px;cursor:pointer;padding:4px;flex-shrink:0}
+  .form{display:grid;gap:8px;margin-top:12px}
+  .form input,.form textarea{width:100%;padding:12px 14px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;outline:none}
+  .form input:focus,.form textarea:focus{border-color:var(--gold)}
+  .form textarea{font-family:Menlo,Consolas,monospace;font-size:12px;min-height:120px;display:none}
+  .form textarea.show{display:block}
+  .msg{font-size:12px;color:var(--gold);min-height:16px}
 
-  footer { text-align:center; color:#c4ab92; font-size:13px; margin-top:10px; }
+  /* 相册 */
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .photos a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+  .photos img{width:100%;height:150px;object-fit:cover;display:block;transition:transform .4s}
+  .photos a:hover img{transform:scale(1.04)}
+  .photos .cap{font-size:12px;color:var(--muted);text-align:center;padding:6px}
+  .news{border-left:2px solid var(--gold);padding:10px 14px;margin-bottom:14px;background:var(--bg);border-radius:0 12px 12px 0;color:var(--text);font-size:14px}
+  .news .date{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:4px}
+
+  /* 访问记录 */
+  details{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  summary{cursor:pointer;color:var(--gold2);font-size:15px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary .count{font-size:12px;color:var(--muted);font-weight:400}
+  .log{margin-top:12px;max-height:340px;overflow:auto;font-size:12px;color:var(--muted)}
+  .log .row{padding:8px 0;border-bottom:1px solid var(--line)}
+  .log .row b{color:var(--text);font-weight:600}
+  .log-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+  footer{text-align:center;color:#5d5b58;font-size:12px;letter-spacing:2px;margin-top:20px}
+  .fallback{display:none;text-align:center;color:var(--muted);font-size:13px;padding:14px}
+  noscript .fallback{display:block}
 </style>
 </head>
 <body>
 
+<!-- 访问密码 -->
 <div id="gate">
-  <div class="house">🏡</div>
+  <div class="mark">家</div>
   <h1>我们的小家</h1>
-  <p>家人专属小站 · 请输入访问密码</p>
-  <input id="pwd" type="tel" inputmode="numeric" maxlength="12" placeholder="访问密码">
-  <button id="enterBtn" onclick="tryEnter()">进 入</button>
-  <div class="err" id="err">密码不对哦，再试试～</div>
+  <p>家人专属 · 请输入访问密码</p>
+  <input id="pwd" type="tel" inputmode="numeric" maxlength="12" placeholder="••••••">
+  <button id="enterBtn" type="button">进 入</button>
+  <div class="err" id="err">密码不对，再试试</div>
 </div>
 
 <div class="wrap">
+  <noscript><div class="fallback">本页需要开启 JavaScript 才能完整显示。</div></noscript>
+
   <header>
-    <div class="logo">🏡</div>
+    <div class="mark">家</div>
     <h1>我们的小家</h1>
-    <p>家里的声音 · 影像 · 温暖瞬间</p>
+    <div class="divider"></div>
+    <p>声音 · 影像 · 温暖瞬间</p>
   </header>
 
   <!-- 天气 -->
   <section>
-    <h2>🌤 家人城市的天气</h2>
+    <h2>家人城市天气</h2>
     <div class="wx-grid" id="wxGrid">
-      <div class="wx" data-city="成安县" data-lat="36.44" data-lon="114.68"><div class="city">成安县</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
-      <div class="wx" data-city="湘潭市" data-lat="27.83" data-lon="112.94"><div class="city">湘潭市</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
-      <div class="wx" data-city="灵寿县" data-lat="38.31" data-lon="114.38"><div class="city">灵寿县</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
-      <div class="wx" data-city="长沙市" data-lat="28.23" data-lon="112.94"><div class="city">长沙市</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
-      <div class="wx" data-city="成都市" data-lat="30.57" data-lon="104.07"><div class="city">成都市</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
-      <div class="wx" data-city="重庆市" data-lat="29.56" data-lon="106.55"><div class="city">重庆市</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
-      <div class="wx" data-city="昆明市" data-lat="25.04" data-lon="102.72"><div class="city">昆明市</div><div class="icon">⏳</div><div class="range">加载中…</div></div>
+      <div class="wx" data-city="成安县" data-lat="36.44" data-lon="114.68"><div class="city">成安县</div><div class="icon">…</div><div class="range">加载中</div></div>
+      <div class="wx" data-city="湘潭市" data-lat="27.83" data-lon="112.94"><div class="city">湘潭市</div><div class="icon">…</div><div class="range">加载中</div></div>
+      <div class="wx" data-city="灵寿县" data-lat="38.31" data-lon="114.38"><div class="city">灵寿县</div><div class="icon">…</div><div class="range">加载中</div></div>
+      <div class="wx" data-city="长沙市" data-lat="28.23" data-lon="112.94"><div class="city">长沙市</div><div class="icon">…</div><div class="range">加载中</div></div>
+      <div class="wx" data-city="成都市" data-lat="30.57" data-lon="104.07"><div class="city">成都市</div><div class="icon">…</div><div class="range">加载中</div></div>
+      <div class="wx" data-city="重庆市" data-lat="29.56" data-lon="106.55"><div class="city">重庆市</div><div class="icon">…</div><div class="range">加载中</div></div>
+      <div class="wx" data-city="昆明市" data-lat="25.04" data-lon="102.72"><div class="city">昆明市</div><div class="icon">…</div><div class="range">加载中</div></div>
     </div>
-    <div class="note">每次打开自动显示最新天气，提醒家人添衣 ☂️</div>
+    <div class="note">每次打开自动刷新，提醒家人添衣</div>
   </section>
 
   <!-- 音频 -->
   <section>
-    <h2>🎵 家庭音频</h2>
+    <h2>家庭音频</h2>
     <div class="item">
       <div class="title">家里的录音</div>
-      <div class="desc">点击 ▶ 直接收听，点「下载」可保存到手机</div>
+      <div class="desc">点击 ▶ 收听，也可以下载保存到手机</div>
       <audio controls preload="metadata" src="audio.mp3"></audio>
-      <a class="btn btn-dl" href="audio.mp3" download="家庭录音.mp3">⬇ 下载这段录音</a>
+      <a class="btn" href="audio.mp3" download="家庭录音.mp3">下载这段录音</a>
     </div>
   </section>
 
   <!-- 视频 -->
   <section>
-    <h2>🎬 家庭视频</h2>
+    <h2>家庭视频</h2>
     <div class="item">
       <div class="title">家里的视频</div>
       <div class="desc">手机上直接播放，也可以下载保存</div>
       <video controls preload="metadata" playsinline src="video.mp4"></video>
-      <a class="btn btn-dl" href="video.mp4" download="家庭视频.mp4">⬇ 下载这个视频</a>
+      <a class="btn" href="video.mp4" download="家庭视频.mp4">下载这个视频</a>
     </div>
   </section>
 
-  <!-- 好站链接 -->
+  <!-- 应用下载 -->
   <section>
-    <h2>🔗 好站链接</h2>
-    <a class="linkcard" href="https://wtuce.com/u/shenghaostudio/" target="_blank">
-      <div class="t">🖼 往昔回忆 · 家庭相册</div>
-      <div class="u">wtuce.com/u/shenghaostudio（点开看全部老照片）</div>
-    </a>
-    <a class="linkcard" href="https://www.weather.com.cn" target="_blank">
-      <div class="t">🌦 中国天气网</div>
-      <div class="u">15天详细预报、空气质量等</div>
-    </a>
+    <h2>应用下载</h2>
+    <div class="app-grid">
+      <div class="app">
+        <div class="os">🤖</div>
+        <div class="name">安卓版</div>
+        <div class="ver">APK 安装包</div>
+        <a class="btn solid" href="apps/android.apk" download="我们的小家.apk" id="androidBtn">下载 APK</a>
+      </div>
+      <div class="app">
+        <div class="os"></div>
+        <div class="name">苹果版</div>
+        <div class="ver">iPhone / iPad</div>
+        <a class="btn solid" href="#" target="_blank" rel="noopener" id="iosBtn" aria-disabled="true">待上线</a>
+      </div>
+    </div>
+    <div class="note">安卓：安装时若提示“未知来源”，请在设置中允许本次安装。<br>苹果版需通过 App Store 或 TestFlight 安装。</div>
   </section>
 
-  <!-- 家讯相册 -->
+  <!-- 链接 -->
   <section>
-    <h2>📷 家讯 & 合影精选</h2>
+    <h2>好站链接</h2>
+    <div id="linkList"></div>
+    <div class="form">
+      <input id="lkName" placeholder="链接名称，例如：家庭相册" maxlength="30">
+      <input id="lkUrl" placeholder="网址，例如：https://example.com" maxlength="300" inputmode="url">
+      <button class="btn solid" type="button" id="lkAdd">添加链接</button>
+      <div class="msg" id="lkMsg"></div>
+      <div class="log-actions">
+        <button class="btn small" type="button" id="lkExport">导出配置（永久保存用）</button>
+        <button class="btn small danger" type="button" id="lkClear">清空我添加的链接</button>
+      </div>
+      <textarea id="lkJson" readonly></textarea>
+    </div>
+  </section>
+
+  <!-- 相册 -->
+  <section>
+    <h2>家讯与合影</h2>
     <div class="news">
       <div class="date">家讯</div>
-      欢迎来到我们的小家！以后家里的录音、视频、照片都会放在这里，常回来看看～
+      欢迎来到我们的小家。家里的录音、视频、照片都会放在这里，常回来看看。
     </div>
-    <div class="photos">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/61abae3dcf7041edbd09cc296866.jpg?1797962361" alt="获奖合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/35893d2a1aafd0895c382e340555.jpg?1797962361" alt="颁奖合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/e27eb9106196fd8e1138bd574450.jpg?1797962361" alt="景区合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/6de999a998837c7a47a4d975650.jpg?1797962361" alt="同学合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/32239d66ecc600fde6fbdb181107.jpg?1797962361" alt="课堂合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/72087fb69b5958c07fae9e169617.jpg?1797962361" alt="奖状合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/7ff7c8ba799383c748a42538604.jpg?1797962361" alt="操场集合">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/69e7e9bcb87b0d525ba605177148.jpg?1797962361" alt="远足拉练">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/4bc512a0d41d58d572459c411224.jpg?1797962361" alt="物理二等奖">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/b0fb159219bf837354e739426651.jpg?1797962361" alt="领奖合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/a3a6c9410562a55c92372c329704.jpg?1797962361" alt="夜读合影">
-      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/28d376a8187d6e175e5231182908.jpg?1797962361" alt="心形花门合影">
+    <div class="photos" id="photos">
+      <a href="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/61abae3dcf7041edbd09cc296866.jpg?1797962361" target="_blank" rel="noopener"><img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/61abae3dcf7041edbd09cc296866.jpg?1797962361" alt="获奖合影"><div class="cap">获奖合影</div></a>
+      <a href="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/35893d2a1aafd0895c382e340555.jpg?1797962361" target="_blank" rel="noopener"><img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/35893d2a1aafd0895c382e340555.jpg?1797962361" alt="颁奖合影"><div class="cap">颁奖合影</div></a>
+      <a href="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/e27eb9106196fd8e1138bd574450.jpg?1797962361" target="_blank" rel="noopener"><img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/e27eb9106196fd8e1138bd574450.jpg?1797962361" alt="景区合影"><div class="cap">景区合影</div></a>
+      <a href="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/6de999a998837c7a47a4d975650.jpg?1797962361" target="_blank" rel="noopener"><img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/6de999a998837c7a47a4d975650.jpg?1797962361" alt="同学合影"><div class="cap">同学合影</div></a>
+      <a href="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/32239d66ecc600fde6fbdb181107.jpg?1797962361" target="_blank" rel="noopener"><img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/32239d66ecc600fde6fbdb181107.jpg?1797962361" alt="课堂合影"><div class="cap">课堂合影</div></a>
+      <a href="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/72087fb69b5958c07fae9e169617.jpg?1797962361" target="_blank" rel="noopener"><img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/72087fb69b5958c07fae9e169617.jpg?1797962361" alt="奖状合影"><div class="cap">奖状合影</div></a>
+      <a href="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/7ff7c8ba799383c748a42538604.jpg?1797962361" target="_blank" rel="noopener"><img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/7ff7c8ba799383c748a42538604.jpg?1797962361" alt="操场集合"><div class="cap">操场集合</div></a>
+      <a href="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/69e7e9bcb87b0d525ba605177148.jpg?1797962361" target="_blank" rel="noopener"><img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/69e7e9bcb87b0d525ba605177148.jpg?1797962361" alt="远足拉练"><div class="cap">远足拉练</div></a>
+      <a href="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/4bc512a0d41d58d572459c411224.jpg?1797962361" target="_blank" rel="noopener"><img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/4bc512a0d41d58d572459c411224.jpg?1797962361" alt="物理二等奖"><div class="cap">物理二等奖</div></a>
+      <a href="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/b0fb159219bf837354e739426651.jpg?1797962361" target="_blank" rel="noopener"><img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/b0fb159219bf837354e739426651.jpg?1797962361" alt="领奖合影"><div class="cap">领奖合影</div></a>
+      <a href="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/a3a6c9410562a55c92372c329704.jpg?1797962361" target="_blank" rel="noopener"><img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/a3a6c9410562a55c92372c329704.jpg?1797962361" alt="夜读合影"><div class="cap">夜读合影</div></a>
+      <a href="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/28d376a8187d6e175e5231182908.jpg?1797962361" target="_blank" rel="noopener"><img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/28d376a8187d6e175e5231182908.jpg?1797962361" alt="心形花门合影"><div class="cap">心形花门合影</div></a>
     </div>
-    <div class="note">往昔回忆里的全部 12 张合影都在这里了，单人照和成绩单在「往昔回忆」相册里</div>
+    <div class="note">往昔回忆里的 12 张合影都在这里，更多老照片见下方链接</div>
   </section>
 
-  <footer>我们的小家 · 一家人的温暖角落 ❤️</footer>
+  <!-- 访问记录 -->
+  <section>
+    <h2>访问记录</h2>
+    <details id="logBox">
+      <summary>查看记录 <span class="count" id="logCount">0 次</span></summary>
+      <div class="log" id="logList"></div>
+      <div class="log-actions">
+        <button class="btn small" type="button" id="logCopy">复制全部记录</button>
+        <button class="btn small danger" type="button" id="logClear">清空记录</button>
+      </div>
+    </details>
+    <div class="note">记录保存在当前设备的浏览器中；如需多设备汇总，见下方说明</div>
+  </section>
+
+  <footer>我们的小家 · 一家人的温暖角落</footer>
 </div>
 
 <script>
-  var FAMILY_PASSWORD = "888888";
+(function(){
+  "use strict";
 
+  /* ========== 配置区：按需修改 ========== */
+  var FAMILY_PASSWORD = "888888";          // 访问密码
+  var IOS_URL = "";                        // 苹果版地址（App Store 或 TestFlight 链接），填好后按钮自动可用
+  var LOG_ENDPOINT = "";                   // 可选：访问记录上传地址（如 Google Apps Script 网址），留空则只存本机
+  var DEFAULT_LINKS = [                    // 固定显示的链接
+    {name:"往昔回忆 · 家庭相册", url:"https://wtuce.com/u/shenghaostudio/"},
+    {name:"中国天气网", url:"https://www.weather.com.cn"}
+  ];
+  /* ===================================== */
+
+  function $(id){ return document.getElementById(id); }
+  function safe(fn){ try { return fn(); } catch(e){ return undefined; } }
+
+  /* ---------- 访问密码 ---------- */
+  var gate = $("gate");
+  function unlock(){ safe(function(){ sessionStorage.setItem("gate_ok","1"); }); gate.classList.add("hidden"); }
   function tryEnter(){
-    var v = document.getElementById("pwd").value.trim();
-    if (v === FAMILY_PASSWORD) {
-      sessionStorage.setItem("gate_ok","1");
-      document.getElementById("gate").classList.add("hidden");
-    } else {
-      document.getElementById("err").style.display = "block";
-      document.getElementById("pwd").value = "";
+    var v = $("pwd").value.trim();
+    if (v === FAMILY_PASSWORD) { unlock(); }
+    else { $("err").style.display = "block"; $("pwd").value = ""; }
+  }
+  $("enterBtn").addEventListener("click", tryEnter);
+  $("pwd").addEventListener("keydown", function(e){ if (e.key === "Enter") tryEnter(); });
+  if (safe(function(){ return sessionStorage.getItem("gate_ok"); }) === "1") gate.classList.add("hidden");
+
+  /* ---------- 访问记录 ---------- */
+  var LOG_KEY = "home_visits_v1";
+  function readLog(){ return safe(function(){ return JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); }) || []; }
+  function writeLog(arr){ safe(function(){ localStorage.setItem(LOG_KEY, JSON.stringify(arr.slice(-500))); }); }
+  function deviceName(ua){
+    ua = ua || "";
+    var os = /iPhone|iPad/.test(ua) ? "iOS" : /Android/.test(ua) ? "安卓" : /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "Mac" : "其他";
+    var br = /MicroMessenger/.test(ua) ? "微信" : /Edg/.test(ua) ? "Edge" : /Chrome/.test(ua) ? "Chrome" : /Safari/.test(ua) ? "Safari" : /Firefox/.test(ua) ? "Firefox" : "其他";
+    return os + " · " + br;
+  }
+  function recordVisit(){
+    var entry = {
+      t: new Date().toISOString(),
+      device: deviceName(navigator.userAgent),
+      ref: document.referrer || "直接打开",
+      page: location.pathname + location.hash
+    };
+    var arr = readLog(); arr.push(entry); writeLog(arr);
+    if (LOG_ENDPOINT) {
+      safe(function(){
+        fetch(LOG_ENDPOINT, {method:"POST", mode:"no-cors", keepalive:true,
+          headers:{"Content-Type":"text/plain"}, body:JSON.stringify(entry)});
+      });
     }
   }
-  document.getElementById("pwd").addEventListener("keydown", function(e){
-    if (e.key === "Enter") tryEnter();
-  });
-  if (sessionStorage.getItem("gate_ok") === "1") {
-    document.getElementById("gate").classList.add("hidden");
+  function fmtTime(iso){
+    var d = new Date(iso);
+    function p(n){ return (n<10?"0":"")+n; }
+    return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
   }
+  function renderLog(){
+    var arr = readLog();
+    $("logCount").textContent = arr.length + " 次";
+    var list = $("logList");
+    list.textContent = "";
+    if (!arr.length) { list.textContent = "暂无记录"; return; }
+    arr.slice().reverse().forEach(function(v){
+      var row = document.createElement("div"); row.className = "row";
+      var b = document.createElement("b"); b.textContent = fmtTime(v.t);
+      row.appendChild(b);
+      row.appendChild(document.createTextNode("  " + v.device + "  来源：" + v.ref));
+      list.appendChild(row);
+    });
+  }
+  $("logCopy").addEventListener("click", function(){
+    var text = readLog().map(function(v){ return fmtTime(v.t)+"\t"+v.device+"\t"+v.ref; }).join("\n");
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function(){});
+  });
+  $("logClear").addEventListener("click", function(){
+    if (confirm("确定清空本机的访问记录吗？")) { writeLog([]); renderLog(); }
+  });
+  recordVisit();
+  renderLog();
 
-  // 天气：Open-Meteo 免费接口，无需密钥
+  /* ---------- 应用下载 ---------- */
+  var ios = $("iosBtn");
+  if (IOS_URL) { ios.href = IOS_URL; ios.textContent = "下载苹果版"; ios.setAttribute("aria-disabled","false"); }
+
+  /* ---------- 链接管理 ---------- */
+  var USER_KEY = "home_links_v1";
+  function userLinks(){ return safe(function(){ return JSON.parse(localStorage.getItem(USER_KEY) || "[]"); }) || []; }
+  function saveUserLinks(arr){ safe(function(){ localStorage.setItem(USER_KEY, JSON.stringify(arr)); }); }
+  function linkCard(item, removable, idx){
+    var a = document.createElement("a");
+    a.className = "linkcard"; a.href = item.url; a.target = "_blank"; a.rel = "noopener";
+    var left = document.createElement("div"); left.style.minWidth = "0";
+    var t = document.createElement("div"); t.className = "t"; t.textContent = item.name;
+    var u = document.createElement("div"); u.className = "u"; u.textContent = item.url;
+    left.appendChild(t); left.appendChild(u);
+    a.appendChild(left);
+    if (removable) {
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "del"; del.textContent = "删除";
+      del.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation();
+        var arr = userLinks(); arr.splice(idx, 1); saveUserLinks(arr); renderLinks();
+      });
+      a.appendChild(del);
+    } else {
+      var arr = document.createElement("span"); arr.className = "arr"; arr.textContent = "›";
+      a.appendChild(arr);
+    }
+    return a;
+  }
+  function renderLinks(){
+    var box = $("linkList"); box.textContent = "";
+    DEFAULT_LINKS.forEach(function(it){ box.appendChild(linkCard(it, false)); });
+    userLinks().forEach(function(it, i){ box.appendChild(linkCard(it, true, i)); });
+  }
+  function normUrl(s){
+    s = (s || "").trim();
+    if (!s) return "";
+    if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+    try { var u = new URL(s); return (u.protocol === "http:" || u.protocol === "https:") ? u.href : ""; }
+    catch(e){ return ""; }
+  }
+  $("lkAdd").addEventListener("click", function(){
+    var name = $("lkName").value.trim();
+    var url = normUrl($("lkUrl").value);
+    var msg = $("lkMsg");
+    if (!url) { msg.textContent = "网址格式不对，请检查"; return; }
+    if (!name) name = url;
+    var arr = userLinks(); arr.push({name:name, url:url}); saveUserLinks(arr);
+    $("lkName").value = ""; $("lkUrl").value = "";
+    msg.textContent = "已添加";
+    renderLinks();
+  });
+  $("lkExport").addEventListener("click", function(){
+    var box = $("lkJson");
+    box.value = JSON.stringify(userLinks(), null, 2);
+    box.classList.add("show");
+    box.select();
+  });
+  $("lkClear").addEventListener("click", function(){
+    if (confirm("清空你在本机添加的链接？（固定链接不受影响）")) { saveUserLinks([]); renderLinks(); }
+  });
+  renderLinks();
+
+  /* ---------- 天气（Open-Meteo，无需密钥） ---------- */
   var WMO = {0:["☀️","晴"],1:["🌤","晴间多云"],2:["⛅","多云"],3:["☁️","阴"],45:["🌫","雾"],48:["🌫","雾凇"],51:["🌦","小毛毛雨"],53:["🌦","毛毛雨"],55:["🌧","大毛毛雨"],61:["🌦","小雨"],63:["🌧","中雨"],65:["🌧","大雨"],66:["🌧","冻雨"],67:["🌧","强冻雨"],71:["🌨","小雪"],73:["🌨","中雪"],75:["🌨","大雪"],77:["🌨","米雪"],80:["🌦","阵雨"],81:["🌧","阵雨"],82:["⛈","强阵雨"],85:["🌨","阵雪"],86:["🌨","阵雪"],95:["⛈","雷阵雨"],96:["⛈","雷雨伴冰雹"],99:["⛈","强雷雨冰雹"]};
-  var cards = document.querySelectorAll(".wx");
-  cards.forEach(function(card){
-    var lat = card.dataset.lat, lon = card.dataset.lon;
-    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
-    fetch(url).then(function(r){ return r.json(); }).then(function(d){
+  function withTimeout(p, ms){
+    return Promise.race([p, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error("timeout")); }, ms); })]);
+  }
+  document.querySelectorAll(".wx").forEach(function(card){
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + card.dataset.lat + "&longitude=" + card.dataset.lon +
+      "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
+    withTimeout(fetch(url).then(function(r){ return r.json(); }), 10000).then(function(d){
       var t = Math.round(d.current.temperature_2m);
-      var code = d.current.weather_code;
       var hi = Math.round(d.daily.temperature_2m_max[0]);
       var lo = Math.round(d.daily.temperature_2m_min[0]);
-      var info = WMO[code] || ["🌡","—"];
+      var info = WMO[d.current.weather_code] || ["🌡","—"];
       card.querySelector(".icon").textContent = info[0];
-      card.querySelector(".temp").innerHTML = t + '°C';
+      card.querySelector(".temp").textContent = t + "°C";
       card.querySelector(".range").textContent = lo + "° ~ " + hi + "° · " + info[1];
     }).catch(function(){
       card.querySelector(".icon").textContent = "🌡";
-      card.querySelector(".range").textContent = "天气加载失败";
+      card.querySelector(".range").textContent = "天气暂时无法加载";
     });
   });
+
+  /* ---------- 图片加载失败时隐藏，避免空白格子 ---------- */
+  document.querySelectorAll("#photos img").forEach(function(img){
+    img.addEventListener("error", function(){ var a = img.parentNode; if (a && a.parentNode) a.parentNode.removeChild(a); });
+  });
+})();
 </script>
 </body>
 </html>
