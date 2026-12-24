@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>我们的小家</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#fdf6ee; color:#4a3728; font-size:18px; line-height:1.6; }
+  .wrap { max-width:640px; margin:0 auto; padding:20px 16px 60px; }
+
+  /* 密码门 */
+  #gate { position:fixed; inset:0; background:linear-gradient(160deg,#ff9a56,#ffcd71); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:99; padding:30px; }
+  #gate.hidden { display:none; }
+  #gate .house { font-size:72px; }
+  #gate h1 { color:#fff; font-size:30px; margin:14px 0 6px; text-shadow:0 2px 6px rgba(0,0,0,.15); }
+  #gate p { color:#fff8ec; font-size:16px; margin-bottom:26px; }
+  #pwd { width:100%; max-width:300px; padding:16px; font-size:22px; text-align:center; letter-spacing:6px; border:none; border-radius:14px; outline:none; }
+  #enterBtn { margin-top:16px; width:100%; max-width:300px; padding:16px; font-size:20px; font-weight:bold; color:#e2622b; background:#fff; border:none; border-radius:14px; cursor:pointer; }
+  #gate .err { color:#fff; background:rgba(0,0,0,.25); border-radius:10px; padding:6px 14px; margin-top:14px; font-size:15px; display:none; }
+
+  header { text-align:center; padding:14px 0 22px; }
+  header .logo { font-size:52px; }
+  header h1 { font-size:28px; color:#e2622b; }
+  header p { color:#a08870; font-size:15px; margin-top:4px; }
+
+  section { background:#fff; border-radius:18px; padding:18px 16px; margin-bottom:18px; box-shadow:0 3px 12px rgba(180,130,80,.10); }
+  section h2 { font-size:21px; color:#e2622b; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+
+  .item { background:#fff8ef; border-radius:14px; padding:12px 14px; margin-bottom:12px; }
+  .item .title { font-weight:bold; font-size:17px; margin-bottom:6px; }
+  .item .desc { font-size:14px; color:#9a8471; margin-bottom:10px; }
+  audio, video { width:100%; border-radius:10px; outline:none; display:block; }
+  video { background:#000; }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; margin-top:10px; padding:11px 18px; border-radius:12px; font-size:16px; font-weight:bold; text-decoration:none; cursor:pointer; border:none; }
+  .btn-dl { background:#4caf7d; color:#fff; }
+  .btn-play { background:#ff9a56; color:#fff; margin-right:8px; }
+
+  .linkcard { display:block; background:#fff8ef; border-radius:14px; padding:14px; margin-bottom:10px; text-decoration:none; color:#4a3728; }
+  .linkcard .t { font-weight:bold; color:#e2622b; font-size:17px; }
+  .linkcard .u { font-size:13px; color:#a08870; word-break:break-all; }
+
+  .news { border-left:5px solid #ffcd71; padding:8px 12px; margin-bottom:12px; background:#fff8ef; border-radius:0 12px 12px 0; }
+  .news .date { font-size:13px; color:#a08870; }
+  .photos { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .ph { background:linear-gradient(135deg,#ffe3c2,#ffd0a0); border-radius:14px; height:110px; display:flex; align-items:center; justify-content:center; font-size:40px; }
+  .note { font-size:13px; color:#b39b83; text-align:center; margin-top:8px; }
+
+  footer { text-align:center; color:#c4ab92; font-size:13px; margin-top:10px; }
+</style>
+</head>
+<body>
+
+<!-- 密码门（改密码：把下面 JS 里的 888888 换掉即可） -->
+<div id="gate">
+  <div class="house">🏡</div>
+  <h1>我们的小家</h1>
+  <p>家人专属小站 · 请输入访问密码</p>
+  <input id="pwd" type="tel" inputmode="numeric" maxlength="12" placeholder="访问密码">
+  <button id="enterBtn" onclick="tryEnter()">进 入</button>
+  <div class="err" id="err">密码不对哦，再试试～</div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="logo">🏡</div>
+    <h1>我们的小家</h1>
+    <p>家里的声音 · 影像 · 温暖瞬间</p>
+  </header>
+
+  <!-- 音频 -->
+  <section>
+    <h2>🎵 家庭音频</h2>
+    <div class="item">
+      <div class="title">示例：爷爷录的一段京剧</div>
+      <div class="desc">点击 ▶ 直接收听，点「下载」可保存到手机</div>
+      <audio controls src="https://www.w3school.com.cn/i/horse.mp3"></audio>
+      <a class="btn btn-dl" href="https://www.w3school.com.cn/i/horse.mp3" download="家庭录音.mp3">⬇ 下载</a>
+    </div>
+    <div class="note">以后想加新录音，把录音发给群主就行</div>
+  </section>
+
+  <!-- 视频 -->
+  <section>
+    <h2>🎬 家庭视频</h2>
+    <div class="item">
+      <div class="title">示例：春节团圆视频</div>
+      <div class="desc">手机上直接播放，也可以下载保存</div>
+      <video controls preload="metadata" src="https://www.w3school.com.cn/example/html5/mov_bbb.mp4"></video>
+      <a class="btn btn-dl" href="https://www.w3school.com.cn/example/html5/mov_bbb.mp4" download="家庭视频.mp4">⬇ 下载</a>
+    </div>
+    <div class="note">想加视频？把视频或视频链接发给群主</div>
+  </section>
+
+  <!-- 好站链接 -->
+  <section>
+    <h2>🔗 好站链接</h2>
+    <a class="linkcard" href="https://www.weather.com.cn" target="_blank">
+      <div class="t">🌦 中国天气网</div>
+      <div class="u">看看家里的天气，提醒爸妈添衣服</div>
+    </a>
+    <a class="linkcard" href="https://www.people.com.cn" target="_blank">
+      <div class="t">📰 人民网</div>
+      <div class="u">新闻资讯，爸妈爱看</div>
+    </a>
+    <div class="note">有好网站想分享，发给群主来添加</div>
+  </section>
+
+  <!-- 家讯相册 -->
+  <section>
+    <h2>📷 家讯 & 相册</h2>
+    <div class="news">
+      <div class="date">12月24日</div>
+      示例通知：周日中午全家在老家聚会，别忘了哦！
+    </div>
+    <div class="photos">
+      <div class="ph">🌅</div>
+      <div class="ph">🍲</div>
+      <div class="ph">👶</div>
+      <div class="ph">🎂</div>
+    </div>
+    <div class="note">照片和家讯发给我，马上更新上来</div>
+  </section>
+
+  <footer>我们的小家 · 一家人的温暖角落 ❤️</footer>
+</div>
+
+<script>
+  // ★★★ 在这里修改你的家庭访问密码 ★★★
+  var FAMILY_PASSWORD = "888888";
+
+  function tryEnter(){
+    var v = document.getElementById("pwd").value.trim();
+    if (v === FAMILY_PASSWORD) {
+      sessionStorage.setItem("gate_ok","1");
+      document.getElementById("gate").classList.add("hidden");
+    } else {
+      document.getElementById("err").style.display = "block";
+      document.getElementById("pwd").value = "";
+    }
+  }
+  document.getElementById("pwd").addEventListener("keydown", function(e){
+    if (e.key === "Enter") tryEnter();
+  });
+  if (sessionStorage.getItem("gate_ok") === "1") {
+    document.getElementById("gate").classList.add("hidden");
+  }
+</script>
+</body>
+</html>
