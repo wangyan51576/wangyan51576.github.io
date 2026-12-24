@@ -1,6 +1,6 @@
 {
   "name": "我们的小家",
-  "short_name": "小家",
+  "short_name": "我们的小家",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
