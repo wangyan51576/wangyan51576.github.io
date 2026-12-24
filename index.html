@@ -9,7 +9,6 @@
   body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#fdf6ee; color:#4a3728; font-size:18px; line-height:1.6; }
   .wrap { max-width:640px; margin:0 auto; padding:20px 16px 60px; }
 
-  /* 密码门 */
   #gate { position:fixed; inset:0; background:linear-gradient(160deg,#ff9a56,#ffcd71); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:99; padding:30px; }
   #gate.hidden { display:none; }
   #gate .house { font-size:72px; }
@@ -35,16 +34,14 @@
 
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; margin-top:10px; padding:11px 18px; border-radius:12px; font-size:16px; font-weight:bold; text-decoration:none; cursor:pointer; border:none; }
   .btn-dl { background:#4caf7d; color:#fff; }
-  .btn-play { background:#ff9a56; color:#fff; margin-right:8px; }
 
   .linkcard { display:block; background:#fff8ef; border-radius:14px; padding:14px; margin-bottom:10px; text-decoration:none; color:#4a3728; }
   .linkcard .t { font-weight:bold; color:#e2622b; font-size:17px; }
   .linkcard .u { font-size:13px; color:#a08870; word-break:break-all; }
 
   .news { border-left:5px solid #ffcd71; padding:8px 12px; margin-bottom:12px; background:#fff8ef; border-radius:0 12px 12px 0; }
-  .news .date { font-size:13px; color:#a08870; }
   .photos { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .ph { background:linear-gradient(135deg,#ffe3c2,#ffd0a0); border-radius:14px; height:110px; display:flex; align-items:center; justify-content:center; font-size:40px; }
+  .photos img { width:100%; height:130px; object-fit:cover; border-radius:14px; background:#ffe3c2; }
   .note { font-size:13px; color:#b39b83; text-align:center; margin-top:8px; }
 
   footer { text-align:center; color:#c4ab92; font-size:13px; margin-top:10px; }
@@ -52,7 +49,6 @@
 </head>
 <body>
 
-<!-- 密码门（改密码：把下面 JS 里的 888888 换掉即可） -->
 <div id="gate">
   <div class="house">🏡</div>
   <h1>我们的小家</h1>
@@ -69,65 +65,73 @@
     <p>家里的声音 · 影像 · 温暖瞬间</p>
   </header>
 
-  <!-- 音频 -->
   <section>
     <h2>🎵 家庭音频</h2>
     <div class="item">
-      <div class="title">示例：爷爷录的一段京剧</div>
+      <div class="title">家里的录音</div>
       <div class="desc">点击 ▶ 直接收听，点「下载」可保存到手机</div>
-      <audio controls src="https://www.w3school.com.cn/i/horse.mp3"></audio>
-      <a class="btn btn-dl" href="https://www.w3school.com.cn/i/horse.mp3" download="家庭录音.mp3">⬇ 下载</a>
+      <audio controls preload="metadata" src="audio.mp3"></audio>
+      <a class="btn btn-dl" href="audio.mp3" download="家庭录音.mp3">⬇ 下载这段录音</a>
     </div>
-    <div class="note">以后想加新录音，把录音发给群主就行</div>
   </section>
 
-  <!-- 视频 -->
   <section>
     <h2>🎬 家庭视频</h2>
     <div class="item">
-      <div class="title">示例：春节团圆视频</div>
+      <div class="title">家里的视频</div>
       <div class="desc">手机上直接播放，也可以下载保存</div>
-      <video controls preload="metadata" src="https://www.w3school.com.cn/example/html5/mov_bbb.mp4"></video>
-      <a class="btn btn-dl" href="https://www.w3school.com.cn/example/html5/mov_bbb.mp4" download="家庭视频.mp4">⬇ 下载</a>
+      <video controls preload="metadata" playsinline src="video.mp4"></video>
+      <a class="btn btn-dl" href="video.mp4" download="家庭视频.mp4">⬇ 下载这个视频</a>
     </div>
-    <div class="note">想加视频？把视频或视频链接发给群主</div>
   </section>
 
-  <!-- 好站链接 -->
   <section>
     <h2>🔗 好站链接</h2>
+    <a class="linkcard" href="https://wtuce.com/u/shenghaostudio/" target="_blank">
+      <div class="t">🖼 往昔回忆 · 家庭相册</div>
+      <div class="u">wtuce.com/u/shenghaostudio（点开看全部老照片）</div>
+    </a>
     <a class="linkcard" href="https://www.weather.com.cn" target="_blank">
       <div class="t">🌦 中国天气网</div>
       <div class="u">看看家里的天气，提醒爸妈添衣服</div>
     </a>
-    <a class="linkcard" href="https://www.people.com.cn" target="_blank">
-      <div class="t">📰 人民网</div>
-      <div class="u">新闻资讯，爸妈爱看</div>
-    </a>
-    <div class="note">有好网站想分享，发给群主来添加</div>
   </section>
 
-  <!-- 家讯相册 -->
   <section>
     <h2>📷 家讯 & 相册</h2>
     <div class="news">
-      <div class="date">12月24日</div>
-      示例通知：周日中午全家在老家聚会，别忘了哦！
+      <div class="date">家讯</div>
+      欢迎来到我们的小家！以后家里的录音、视频、照片都会放在这里，常回来看看～
     </div>
     <div class="photos">
-      <div class="ph">🌅</div>
-      <div class="ph">🍲</div>
-      <div class="ph">👶</div>
-      <div class="ph">🎂</div>
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/61abae3dcf7041edbd09cc296866.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/6bc98a98969d9516f4b517388725.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/35893d2a1aafd0895c382e340555.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/8da4f869d8fd23588d7929608222.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/1069860d67b33d1c44eb52394540.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/e27eb9106196fd8e1138bd574450.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/6de999a998837c7a47a4d975650.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/a32897795762dc4ea115bf119275.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/ecb1390721e5ee2c6f8a66336312.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/32239d66ecc600fde6fbdb181107.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/72087fb69b5958c07fae9e169617.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/7ff7c8ba799383c748a42538604.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/69e7e9bcb87b0d525ba605177148.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/4bc512a0d41d58d572459c411224.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/b0fb159219bf837354e739426651.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/0221ab4cac8b40e005c02c369235.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/0a549076cd28fd0be3270f67258.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/a3a6c9410562a55c92372c329704.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/28d376a8187d6e175e5231182908.jpg?1797962361" alt="家庭照片">
+      <img loading="lazy" src="https://cdn.wtuce.com/u/shenghaostudio/_files/cache/images/a97fe897f5ef959c713288129478.jpg?1797962361" alt="家庭照片">
     </div>
-    <div class="note">照片和家讯发给我，马上更新上来</div>
+    <div class="note">更多照片看上面「往昔回忆 · 家庭相册」🔗</div>
   </section>
 
   <footer>我们的小家 · 一家人的温暖角落 ❤️</footer>
 </div>
 
 <script>
-  // ★★★ 在这里修改你的家庭访问密码 ★★★
   var FAMILY_PASSWORD = "888888";
 
   function tryEnter(){
